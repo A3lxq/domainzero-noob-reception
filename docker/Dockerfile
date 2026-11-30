@@ -12,12 +12,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN mkdir -p /srv/shares/reception /srv/shares/ops-archive /srv/shares/secure-ops
 
-COPY share-reception/ /srv/shares/reception/
-COPY share-ops-archive/ /srv/shares/ops-archive/
-COPY share-secure-ops/ /srv/shares/secure-ops/
-COPY smb.conf /etc/samba/smb.conf
-COPY generate_flags.py /opt/generate_flags.py
-COPY entrypoint.sh /opt/entrypoint.sh
+COPY docker/share-reception/ /srv/shares/reception/
+COPY docker/share-ops-archive/ /srv/shares/ops-archive/
+COPY docker/share-secure-ops/ /srv/shares/secure-ops/
+COPY docker/smb.conf /etc/samba/smb.conf
+COPY docker/generate_flags.py /opt/generate_flags.py
+COPY docker/entrypoint.sh /opt/entrypoint.sh
 RUN chmod +x /opt/entrypoint.sh
 
 EXPOSE 445 139 22
